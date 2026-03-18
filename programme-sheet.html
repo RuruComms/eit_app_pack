@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EIT Programme Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#203070;
+  --brand:#003070;
+  --blue:#0080C0;
+  --soft:#F4F8FC;
+  --ink:#0f172a;
+  --muted:#475569;
+  --border:#d8e2ec;
+  --hero-grad:linear-gradient(90deg,rgba(38,45,56,.82) 0%,rgba(71,85,105,.56) 44%,rgba(100,116,139,.12) 76%,rgba(148,163,184,0) 100%);
+}
+*{box-sizing:border-box}
+html, body{
+  margin:0;
+  padding:0;
+  background:#e9eff5;
+  color:var(--ink);
+  font-family:"Source Sans 3",system-ui,sans-serif;
+  -webkit-print-color-adjust:exact;
+  print-color-adjust:exact;
+}
+.toolbar{
+  position:sticky;top:0;z-index:100;display:flex;justify-content:center;gap:12px;align-items:center;
+  padding:12px 16px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid #dbe2ea;
+}
+.btn{border:0;background:var(--blue);color:#fff;padding:11px 16px;font:700 14px/1 "Source Sans 3",system-ui,sans-serif;cursor:pointer}
+.note{font-size:13px;color:var(--muted)}
+.error{width:210mm;margin:18px auto;background:#fff5f5;border:1px solid #fecaca;color:#7f1d1d;padding:16px}
+.page{
+  width:210mm;min-height:297mm;margin:18px auto;background:#fff;box-shadow:0 12px 32px rgba(2,6,23,.12);
+  overflow:hidden;page-break-after:always;break-after:page;
+}
+.page:last-child{page-break-after:auto;break-after:auto}
+.inner{min-height:297mm;padding:14mm 14mm 12mm;display:flex;flex-direction:column}
+.top-strip{height:7px;margin:-14mm -14mm 10mm;background:linear-gradient(90deg,#005090,#0080C0)}
+.header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:7mm;margin-bottom:6mm;border-bottom:1px solid var(--border)}
+.header img{max-height:72px;width:auto;display:block}
+.header-meta{font-size:10pt;color:var(--muted);text-align:right}
+.hero{position:relative;height:88mm;margin-bottom:6mm;border:1px solid var(--border);overflow:hidden;background:#dce8f2}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block}
+.hero-overlay{position:absolute;inset:0;padding:10mm 9mm 8mm;display:flex;flex-direction:column;justify-content:flex-end;background:var(--hero-grad)}
+.eyebrow{display:inline-block;width:max-content;margin:0 0 8px;padding:4px 9px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:9.2pt;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+h1{margin:0;font-size:28pt;line-height:1.02;color:#fff;font-weight:800;letter-spacing:-.02em;max-width:125mm}
+.sub{display:block;margin-top:4px;font-size:15pt;font-weight:600;color:#fff}
+.snapshot{margin:10px 0 0;max-width:88mm;font-size:11.2pt;line-height:1.34;color:#fff}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;background:#fbfdff;border:1px solid var(--border);padding:8px 10px;margin-bottom:6mm}
+.summary-item{min-height:14mm}
+.summary-label{font-size:8.6pt;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700;margin-bottom:2px}
+.summary-value{font-size:10.6pt;line-height:1.2;color:var(--navy);font-weight:700}
+.section{margin:0 0 10mm;page-break-inside:avoid;break-inside:avoid}
+.section h2{margin:0 0 5mm;font-size:15.5pt;line-height:1.08;color:var(--brand);font-weight:800;padding-bottom:2.6mm;border-bottom:2px solid var(--blue)}
+.kicker{margin:0 0 4mm;font-size:10.8pt;line-height:1.33;color:#1f2937}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:5.5mm}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:4.5mm}
+.block{border:1px solid #d8e2ec;background:#f5f7fa;padding:4mm 4mm 3.5mm;break-inside:avoid;page-break-inside:avoid}
+.block h3{margin:0 0 2.5mm;font-size:11.2pt;line-height:1.2;color:var(--brand)}
+p{margin:0 0 2.3mm;font-size:9.9pt;line-height:1.34;color:#1f2937}
+ul{margin:0;padding-left:17px}
+li{margin:0 0 1.6mm;font-size:9.9pt;line-height:1.34;color:#1f2937}
+.pills{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm 6mm}
+.pill{position:relative;padding-left:12px;font-size:9.9pt;line-height:1.34;color:#1f2937;font-weight:700}
+.pill:before{content:"";position:absolute;left:0;top:.53em;width:5px;height:5px;background:var(--blue)}
+.course-col{border:1px solid #d8e2ec;background:#f5f7fa;padding:4mm;break-inside:avoid;page-break-inside:avoid}
+.course-col h3{margin:0 0 2.5mm;font-size:11.2pt;color:var(--brand)}
+.course-list{list-style:none;padding:0;margin:0}
+.course-list li{padding:2mm 0;border-bottom:1px solid #edf2f7;margin:0}
+.course-list li:last-child{border-bottom:0}
+.steps details{border:1px solid #d8e2ec;padding:3mm 3.4mm;margin:0 0 2.8mm;background:#f5f7fa}
+.steps summary{list-style:none;cursor:default;font-weight:700;color:var(--brand);font-size:10.5pt}
+.steps summary::-webkit-details-marker{display:none}
+.small p,.small li{font-size:9.5pt}
+.footer{margin-top:auto;border-top:1px solid var(--border);padding-top:4mm}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+.footer p{margin:0;font-size:9.3pt;color:var(--muted)}
+.disclaimer{margin-top:3mm;font-size:9pt;color:var(--muted)}
+.force-page{page-break-before:always;break-before:page}
+@media screen and (max-width:900px){
+  .page{width:auto;min-height:auto;margin:0;box-shadow:none}
+  .inner{min-height:auto;padding:20px}
+  .top-strip{margin:-20px -20px 20px}
+  .summary,.two-col,.three-col,.footer-grid{grid-template-columns:1fr}
+  .hero{height:320px}
+  h1{max-width:none}
+  .snapshot{max-width:none}
+}
+@media print{
+  @page{size:A4;margin:0}
+  html, body{background:#fff}
+  .toolbar{display:none!important}
+  .page{width:210mm;min-height:297mm;margin:0;box-shadow:none}
+  .inner{min-height:297mm;padding:14mm 14mm 12mm}
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn" onclick="window.print()">Download programme sheet (PDF)</button>
+  <div class="note"></div>
+</div>
+<div id="errorMount" class="hidden"></div>
+<div id="pages"></div>
+<script>
+const params = new URLSearchParams(window.location.search);
+const programme = params.get("programme") || "bachelor-of-teaching-ece";
+
+function blank(v){return v===null||v===undefined||(Array.isArray(v)?v.length===0:String(v).trim()==="")}
+function htmlify(v){
+  if(blank(v)) return "";
+  if(Array.isArray(v)) return "<ul>"+v.map(x=>"<li>"+x+"</li>").join("")+"</ul>";
+  return String(v).split(/\\n\\n+/).map(p=>"<p>"+p.replace(/\\n/g,"<br>")+"</p>").join("");
+}
+function safe(v){return blank(v)?"":v}
+function sanitizeTitle(s){return String(s||"EIT-Programme-Sheet").replace(/[^\w\s-]/g,"").replace(/\s+/g,"-").replace(/-+/g,"-")}
+function block(title, content, klass=""){ if(blank(content)) return ""; return `<div class="block ${klass}"><h3>${title}</h3>${htmlify(content)}</div>`; }
+function listBlock(title, arr, klass=""){ if(blank(arr)) return ""; return `<div class="block ${klass}"><h3>${title}</h3><ul>${(arr||[]).map(x=>`<li>${x}</li>`).join("")}</ul></div>`; }
+function pillsBlock(title, arr, note=""){ if(blank(arr)&&blank(note)) return ""; return `<div class="block"><h3>${title}</h3>${blank(arr)?"":`<div class="pills">${arr.map(x=>`<div class="pill">${x}</div>`).join("")}</div>`}${blank(note)?"":`<p style="margin-top:3mm">${note}</p>`}</div>`; }
+function keyDatesBlock(arr){ if(blank(arr)) return ""; return `<div class="block"><h3>Key dates</h3>${(arr||[]).map(x=>`<p><strong>${x.date}</strong><br>${x.label}</p>`).join("")}</div>`; }
+function stepsBlock(steps){ if(blank(steps)) return ""; return `<div class="steps">${(steps||[]).map(x=>`<details open><summary>${x.title}</summary><div style="margin-top:2.2mm">${htmlify(x.body)}</div></details>`).join("")}</div>`; }
+function showError(message){
+  const mount=document.getElementById("errorMount");
+  mount.classList.remove("hidden");
+  mount.className="error";
+  mount.innerHTML="<strong>Programme sheet could not be loaded.</strong><br>"+message+"<br><br>Make sure <strong>data/"+programme+".json</strong> exists.";
+}
+async function loadData(){
+  const path = `data/${programme}.json`;
+  const res=await fetch(path,{cache:"no-store"});
+  if(!res.ok) throw new Error(`Could not load ${path}`);
+  return await res.json();
+}
+function summaryHtml(data){
+  const items=[["Level",data.summary?.level],["Credits",data.summary?.credits],["Duration",data.summary?.duration],["Intake",data.summary?.intake],["Location",data.summary?.location],["Delivery",data.summary?.delivery]].filter(x=>!blank(x[1]));
+  return items.map(x=>`<div class="summary-item"><div class="summary-label">${x[0]}</div><div class="summary-value">${x[1]}</div></div>`).join("");
+}
+function heroHtml(data, heroSrc){
+  const fit=safe(data.heroFit||"cover");
+  const pos=safe(data.heroPosition||"center center");
+  return `<div class="hero"><img src="${heroSrc}" alt="" style="object-fit:${fit};object-position:${pos};"><div class="hero-overlay"><div class="eyebrow">${safe(data.yearLabel||"Programme information")}</div><h1>${safe(data.programmeTitle)}<span class="sub">${safe(data.programmeSubtitle)}</span></h1>${blank(data.snapshot) ? "" : `<p class="snapshot">${data.snapshot}</p>`}</div></div>`;
+}
+function render(data){
+  document.title = sanitizeTitle(data.programmeTitle || "Programme Sheet") + "-EIT";
+  const heroSrc = data.heroImage || `images/${programme}.jpg`;
+
+  const placements = data.placements || {};
+  const selection = data.selectionProcess || {};
+  const reqs = data.programmeRequirements || {};
+  const app = data.applicationPack || {};
+  const courses = data.courseContent || {};
+  const fees = data.fees || {};
+  const enrol = data.enrolment || {};
+  const footer = data.footer || {};
+  const contact = data.contact || {};
+
+  const page1 = `
+  <section class="page"><div class="inner">
+    <div class="top-strip"></div>
+    <div class="header">
+      <div><img src="assets/logo.webp" alt="EIT | Te Aho a Māui"></div>
+      <div class="header-meta">${safe(data.yearLabel || "Programme information")}</div>
+    </div>
+    ${heroHtml(data, heroSrc)}
+    <div class="summary">${summaryHtml(data)}</div>
+    <section class="section">
+      <h2>Programme overview</h2>
+      ${blank(data.overview?.intro) ? "" : `<p class="kicker">${data.overview.intro}</p>`}
+      <div class="two-col">
+        ${block("What this programme is", data.overview?.whatIsThis)}
+        ${pillsBlock("Key facts", data.overview?.keyFacts || [], data.overview?.keyFactsNote || "")}
+      </div>
+    </section>
+  </div></section>`;
+
+  const page2 = `
+  <section class="page"><div class="inner">
+    <div class="top-strip"></div>
+    <div class="header">
+      <div><img src="assets/logo.webp" alt="EIT | Te Aho a Māui"></div>
+      <div class="header-meta">${safe(data.programmeTitle)}</div>
+    </div>
+    <section class="section">
+      <h2>Outcome and career opportunities</h2>
+      <div class="two-col">
+        ${block("Outcome", data.overview?.outcome)}
+        ${block("Career and study opportunities", data.overview?.career)}
+      </div>
+    </section>
+    <section class="section">
+      <h2>Study structure and timetable</h2>
+      ${blank(data.studyStructure?.intro) ? "" : `<p class="kicker">${data.studyStructure.intro}</p>`}
+      <div class="two-col">
+        ${listBlock("Weekly structure", data.studyStructure?.weeklyStructure)}
+        ${block("Contact time", data.studyStructure?.contactTime)}
+        ${keyDatesBlock(data.studyStructure?.keyDates)}
+        ${block("Programme rhythm", data.studyStructure?.programmeRhythm)}
+      </div>
+    </section>
+  </div></section>`;
+
+  const page3 = `
+  <section class="page"><div class="inner">
+    <div class="top-strip"></div>
+    <div class="header">
+      <div><img src="assets/logo.webp" alt="EIT | Te Aho a Māui"></div>
+      <div class="header-meta">${safe(data.programmeTitle)}</div>
+    </div>
+    <section class="section">
+      <h2>Entry requirements</h2>
+      ${blank(data.entryRequirements?.intro) ? "" : `<p class="kicker">${data.entryRequirements.intro}</p>`}
+      <div class="two-col">
+        ${listBlock("Academic entry requirements", data.entryRequirements?.academicEntry)}
+        ${listBlock("Additional requirements", data.entryRequirements?.additionalRequirements)}
+      </div>
+      ${block("English language requirements", data.entryRequirements?.englishLanguage)}
+    </section>
+    ${placements.enabled === false || (blank(placements.fieldBased) && blank(placements.professionalExperience) && blank(placements.placementLocations) && blank(placements.callout)) ? "" : `
+    <section class="section">
+      <h2>Placements or practical learning</h2>
+      ${blank(placements.intro) ? "" : `<p class="kicker">${placements.intro}</p>`}
+      <div class="two-col">
+        ${block("Field-based experience", placements.fieldBased)}
+        ${block("Professional experience", placements.professionalExperience)}
+        ${block("Placement locations", placements.placementLocations)}
+        ${block("Important information", placements.callout)}
+      </div>
+    </section>`}
+  </div></section>`;
+
+  const page4 = `
+  <section class="page"><div class="inner">
+    <div class="top-strip"></div>
+    <div class="header">
+      <div><img src="assets/logo.webp" alt="EIT | Te Aho a Māui"></div>
+      <div class="header-meta">${safe(data.programmeTitle)}</div>
+    </div>
+    ${selection.enabled === false || (blank(selection.interviews) && blank(selection.panelConsiders) && blank(selection.assessments)) ? "" : `
+    <section class="section">
+      <h2>Internal selection process</h2>
+      ${blank(selection.intro) ? "" : `<p class="kicker">${selection.intro}</p>`}
+      <div class="two-col">
+        ${block("Interviews", selection.interviews)}
+        ${listBlock("What the panel considers", selection.panelConsiders)}
+      </div>
+      ${block("Assessments", selection.assessments)}
+    </section>`}
+
+    ${reqs.enabled === false || blank(reqs.requirements) ? "" : `
+    <section class="section">
+      <h2>${safe(reqs.title || "Programme-specific requirements")}</h2>
+      ${blank(reqs.intro) ? "" : `<p class="kicker">${reqs.intro}</p>`}
+      ${listBlock("Requirements", reqs.requirements)}
+    </section>`}
+
+    ${app.enabled === false || (blank(app.forms) && blank(app.supportingDocuments) && blank(app.refereeReports) && blank(app.declarationPoliceVetting)) ? "" : `
+    <section class="section">
+      <h2>Application pack and what you need to submit</h2>
+      ${blank(app.intro) ? "" : `<p class="kicker">${app.intro}</p>`}
+      <div class="two-col">
+        ${listBlock("Forms to return", app.forms)}
+        ${listBlock("Supporting documents", app.supportingDocuments)}
+      </div>
+      ${block("Referee reports", app.refereeReports)}
+      ${blank(app.declarationPoliceVetting) ? "" : block("Declaration and police vetting", app.declarationPoliceVetting.map(x=>`<strong>${x.title}</strong><br>${x.body}`).join("\n\n"), "small")}
+    </section>`}
+  </div></section>`;
+
+  const page5 = `
+  <section class="page"><div class="inner">
+    <div class="top-strip"></div>
+    <div class="header">
+      <div><img src="assets/logo.webp" alt="EIT | Te Aho a Māui"></div>
+      <div class="header-meta">${safe(data.programmeTitle)}</div>
+    </div>
+    <section class="section">
+      <h2>Course content</h2>
+      ${blank(courses.intro) ? "" : `<p class="kicker">${courses.intro}</p>`}
+      <div class="three-col">
+        ${blank(courses.yearOneCourses) ? "" : `<div class="course-col"><h3>${safe(courses.yearOneTitle || "Year One")}</h3><ul class="course-list">${(courses.yearOneCourses||[]).map(x=>`<li>${x}</li>`).join("")}</ul></div>`}
+        ${blank(courses.yearTwoCourses) ? "" : `<div class="course-col"><h3>${safe(courses.yearTwoTitle || "Year Two")}</h3><ul class="course-list">${(courses.yearTwoCourses||[]).map(x=>`<li>${x}</li>`).join("")}</ul></div>`}
+        ${blank(courses.yearThreeCourses) ? "" : `<div class="course-col"><h3>${safe(courses.yearThreeTitle || "Year Three")}</h3><ul class="course-list">${(courses.yearThreeCourses||[]).map(x=>`<li>${x}</li>`).join("")}</ul></div>`}
+      </div>
+      ${block("Assessment methods", courses.assessments)}
+    </section>
+
+    <section class="section">
+      <h2>Fees, additional costs, and support</h2>
+      ${blank(fees.intro) ? "" : `<p class="kicker">${fees.intro}</p>`}
+      <div class="two-col">
+        ${listBlock("Fees and additional costs", fees.feesAdditionalCosts)}
+        ${listBlock("Scholarships, funding, and support", fees.supportFunding)}
+        ${block("Student services levy", fees.studentServicesLevy)}
+        ${block("Other support", fees.otherSupport)}
+      </div>
+    </section>
+  </div></section>`;
+
+  const page6 = `
+  <section class="page"><div class="inner">
+    <div class="top-strip"></div>
+    <div class="header">
+      <div><img src="assets/logo.webp" alt="EIT | Te Aho a Māui"></div>
+      <div class="header-meta">${safe(data.programmeTitle)}</div>
+    </div>
+    <section class="section">
+      <h2>How to enrol and who to contact</h2>
+      ${blank(enrol.intro) ? "" : `<p class="kicker">${enrol.intro}</p>`}
+      <div class="two-col">
+        <div class="block"><h3>How to enrol</h3>${stepsBlock(enrol.steps)}</div>
+        <div class="block">
+          <h3>Contact</h3>
+          ${blank(contact.email) ? "" : `<p><strong>Email:</strong> ${contact.email}</p>`}
+          ${blank(contact.phone) ? "" : `<p><strong>Phone:</strong> ${contact.phone}</p>`}
+          ${blank(contact.location) ? "" : `<p><strong>Location:</strong> ${contact.location}</p>`}
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <div class="footer-grid">
+        <p>${safe(footer.website || "eit.ac.nz")}</p>
+        <p>${safe(footer.phone || contact.phone || "")}</p>
+        <p>${safe(footer.email || contact.email || "")}</p>
+      </div>
+      <p class="disclaimer">${safe(footer.disclaimer || "")}${blank(footer.lastUpdated) ? "" : ` Last updated: ${footer.lastUpdated}.`}</p>
+    </div>
+  </div></section>`;
+
+  document.getElementById("pages").innerHTML = page1 + page2 + page3 + page4 + page5 + page6;
+  if(params.get("autoprint")==="1"){ setTimeout(()=>window.print(),700); }
+}
+loadData().then(render).catch(err=>{console.error(err); showError(err.message);});
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+{
+  "programmeSlug": "bachelor-of-teaching-ece",
+  "siteTitle": "Bachelor of Teaching | EIT",
+  "yearLabel": "2026 programme information",
+  "programmeTitle": "Bachelor of Teaching",
+  "programmeSubtitle": "Early Childhood Education",
+  "snapshot": "Prepare for a rewarding career supporting the learning and development of young children through a field-based teacher education degree.",
+  "heroImage": "images/bachelor-of-teaching-ece.jpg",
+  "summary": {
+    "level": "7",
+    "credits": "360",
+    "duration": "3 years full-time",
+    "intake": "February",
+    "location": "Hawke’s Bay / Tairāwhiti",
+    "delivery": "Blended"
+  },
+  "overview": {
+    "intro": "This degree prepares students to become qualified early childhood teachers, supporting the learning and development of infants, toddlers, and young children.",
+    "whatIsThis": "The Bachelor of Teaching (Early Childhood Education) is a field-based teacher education degree. Students apply their learning in an early childhood setting while completing academic study.",
+    "keyFacts": [
+      "Level 7 degree",
+      "360 credits total",
+      "3 years full-time",
+      "February intake",
+      "Hawke’s Bay & Tairāwhiti",
+      "Blended delivery"
+    ],
+    "keyFactsNote": "Blended delivery includes on-campus, online activities, field-based and professional experience placements in early childhood centres.",
+    "outcome": "On completion, graduates are ready to apply for registration as a provisionally certificated ECE teacher with the Teaching Council of Aotearoa New Zealand.",
+    "career": "Graduates may work in kindergartens, early childhood education and care settings, home-based services, and special education."
+  },
+  "studyStructure": {
+    "intro": "Designed to be manageable alongside regular time in an early childhood setting, with a clear rhythm across the academic year.",
+    "weeklyStructure": [
+      "On-campus classes: typically two days per week.",
+      "Minimum of 12 hours per week in a licensed early childhood education service.",
+      "Independent study time outside class."
+    ],
+    "contactTime": "On-campus classes are usually scheduled between 9.00am and 4.00pm. Year One classes are typically Wednesday and Thursday.",
+    "keyDates": [
+      {"date": "Monday, 16 February", "label": "Programme starts"},
+      {"date": "Friday, 27 November", "label": "Year One ends"},
+      {"date": "6–17 April", "label": "Semester break"},
+      {"date": "29 June–17 July", "label": "Semester break"},
+      {"date": "28 September–9 October", "label": "Semester break"}
+    ],
+    "programmeRhythm": "Two days per week on campus, regular hours in an early childhood service, and independent study outside class time."
+  },
+  "placements": {
+    "enabled": true,
+    "intro": "Regular, supervised practice in an ECE setting, plus structured placements chosen and approved by EIT.",
+    "fieldBased": "Field-based experience is sustained practice in an employed or non-employed capacity in a licensed early childhood setting, supervised by a qualified mentor teacher.",
+    "professionalExperience": "Year One: 4 weeks. Year Two: 5 weeks. Year Three: 7 weeks. Total: 16 weeks."
+  },
+  "entryRequirements": {
+    "intro": "Academic entry plus additional requirements for working with children, suitability, and English language competency.",
+    "academicEntry": [
+      "University Entrance (as defined by NZQA), or equivalent.",
+      "Discretionary entry may be considered case-by-case."
+    ],
+    "additionalRequirements": [
+      "CV outlining educational background and experience with children.",
+      "Two references using prescribed referee forms.",
+      "Police vetting.",
+      "Health declaration."
+    ],
+    "englishLanguage": "All applicants must demonstrate an acceptable level of English language fluency prior to acceptance in the programme."
+  },
+  "selectionProcess": {
+    "enabled": true,
+    "intro": "A professional, equitable selection process to ensure graduating student teachers meet the Standards for the Teaching Profession.",
+    "interviews": "Applicants meeting the entry requirements participate in both a group and individual interview.",
+    "panelConsiders": [
+      "Personal qualities",
+      "Professional qualities",
+      "Knowledge and experience of pre-school aged children",
+      "Other work and community experience",
+      "Cultural knowledge and understanding"
+    ]
+  },
+  "programmeRequirements": {
+    "enabled": true,
+    "title": "Early childhood education setting requirements",
+    "intro": "What must be in place before the academic year starts, to support field-based teacher education.",
+    "requirements": [
+      "Be working for a minimum of 12 hours per week in a licensed early childhood setting.",
+      "Be supported by a qualified mentor teacher with a current full practising certificate.",
+      "Memorandum of Agreement must be signed and returned before commencement."
+    ]
+  },
+  "applicationPack": {
+    "enabled": true,
+    "intro": "A clear checklist of forms and supporting documents, including referee reports and required declarations.",
+    "forms": [
+      "Enrolment Form",
+      "Declaration Form",
+      "Police Vetting Consent Form",
+      "Competency in English Form"
+    ],
+    "supportingDocuments": [
+      "A brief CV",
+      "A one-page handwritten letter",
+      "Verified ID",
+      "Another verified ID"
+    ]
+  },
+  "courseContent": {
+    "intro": "The programme progresses from foundations through to leadership, inquiry, and a teacher-as-researcher focus.",
+    "yearOneTitle": "Year One (Level 5)",
+    "yearOneCourses": [
+      "Child Development 0–6",
+      "Education and Society",
+      "Professional Inquiry in Practice 1",
+      "Play, Curriculum and Pedagogy"
+    ],
+    "yearTwoTitle": "Year Two (Level 6)",
+    "yearTwoCourses": [
+      "Infants and Toddlers",
+      "Professional Inquiry in Practice 3",
+      "Emergent Literacies",
+      "Introduction to Research"
+    ],
+    "yearThreeTitle": "Year Three (Level 7)",
+    "yearThreeCourses": [
+      "Pedagogy, Policy and Practice",
+      "Teacher as Researcher",
+      "Environments and Learning",
+      "Culminating Integrative Assessment"
+    ]
+  },
+  "fees": {
+    "intro": "A summary of fees guidance, likely costs, and the main support pathways mentioned in the pack.",
+    "feesAdditionalCosts": [
+      "Programme fee: visit fees.eit.ac.nz to see the fees for this programme.",
+      "Approx. $450 for textbooks in Year One.",
+      "Approx. $50 for stationery per year."
+    ],
+    "supportFunding": [
+      "Check Fees Free eligibility.",
+      "Scholarships and grants information available at EIT.",
+      "Apply to StudyLink early."
+    ]
+  },
+  "enrolment": {
+    "intro": "A simple three-step enrolment pathway, plus the key contact details included in the pack.",
+    "steps": [
+      {"title": "Step 1: Find your programme", "body": "Go online to eit.ac.nz to see the programmes available."},
+      {"title": "Step 2: Apply online", "body": "Apply using RealMe or the standard application process."},
+      {"title": "Step 3: Arrange payment", "body": "Arrange for full payment of enrolment fees before the programme starts."}
+    ]
+  },
+  "contact": {
+    "email": "Education@eit.ac.nz",
+    "phone": "0800 22 55 348",
+    "location": "Hawke’s Bay and Tairāwhiti"
+  },
+  "footer": {
+    "website": "eit.ac.nz",
+    "phone": "0800 22 55 348",
+    "email": "Education@eit.ac.nz",
+    "disclaimer": "Information is correct at the time of publication but may be subject to change.",
+    "lastUpdated": "March 2026"
+  }
+}

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EIT Programme Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#203070;--brand:#003070;--blue-1:#005090;--blue-2:#0080C0;
+  --soft:#F0F6FB;--ink:#0f172a;--muted:#475569;--border:#e5e7eb;--max:1100px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Source Sans 3",system-ui,sans-serif;color:var(--ink);line-height:1.55;background:#fff}
+a{color:var(--blue-1);text-decoration:none}
+a:hover{text-decoration:underline}
+.hidden{display:none!important}
+.brand-strip{height:8px;background:linear-gradient(90deg,var(--blue-1),var(--blue-2))}
+.motif-strip{height:64px;background:linear-gradient(120deg,#0090D0,#005090);position:relative;overflow:hidden}
+.motif-strip:before{content:"";position:absolute;inset:0;background-image:url("assets/aweawe-black.svg");background-repeat:repeat;background-size:420px auto;background-position:center;opacity:.16;filter:invert(1)}
+.topbar{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);z-index:30}
+.topbar-inner{max-width:var(--max);margin:0 auto;padding:12px 18px;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center}
+.logo-slot img{max-height:52px;width:auto;display:block}
+.nav-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 16px;border:0;background:var(--blue-2);color:#fff;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;border-radius:0}
+.btn:hover{text-decoration:none;filter:brightness(.97)}
+.btn:focus-visible, nav a:focus-visible, summary:focus-visible{outline:3px solid rgba(0,128,192,.25);outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+nav a{font-size:13px;color:var(--navy);padding:8px 10px;position:relative}
+nav a.active{background:rgba(0,128,192,.12);font-weight:700}
+nav a.active:after{content:"";position:absolute;left:10px;right:10px;bottom:4px;height:2px;background:var(--blue-2)}
+.hero{background:linear-gradient(180deg,rgba(0,80,144,.10) 0%,rgba(0,128,192,.08) 40%,#F0F6FB 75%,#fff 100%)}
+.hero-inner{max-width:var(--max);margin:0 auto;padding:18px 18px 10px}
+.hero-media{position:relative;height:440px;overflow:hidden}
+.hero-image{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.55) 40%,rgba(0,0,0,0) 70%);background-position:right center;background-size:cover}
+.hero-content{position:relative;height:100%;display:grid;grid-template-columns:1fr 1fr;align-items:end;padding:18px}
+.hero-left{padding:22px;max-width:560px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 10px;margin-bottom:12px}
+h1{margin:0;color:#fff;font-size:clamp(36px,4vw,54px);line-height:1.1}
+.degree-sub{display:block;font-size:.72em;font-weight:600;margin-top:6px}
+.snapshot{color:#fff;margin-top:14px;font-size:17px;max-width:52ch}
+.summary{background:#fff;border-bottom:1px solid var(--border)}
+.summary-inner{max-width:var(--max);margin:0 auto;padding:16px 18px;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.summary-label{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.summary-value{font-size:15px;color:var(--navy);font-weight:700}
+main{max-width:var(--max);margin:0 auto;padding:18px 18px 64px}
+.section{margin-top:48px;padding-top:32px;border-top:1px solid var(--border);scroll-margin-top:104px}
+.section:first-of-type{margin-top:28px;padding-top:0;border-top:0}
+.section h2{margin:0 0 10px;color:var(--navy);font-size:34px;font-weight:700}
+.section h2:after{content:"";display:block;width:64px;height:3px;background:var(--blue-2);margin-top:10px}
+.kicker{margin:10px 0 22px;color:var(--muted);font-size:17px;max-width:72ch}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-6{grid-column:span 6}.span-4{grid-column:span 4}
+.card{background:#fff;border:1px solid var(--border);padding:18px;box-shadow:0 2px 8px rgba(2,6,23,.06)}
+.card h3{margin:0 0 8px;color:var(--brand);font-size:21px}
+.card p,.card li{font-size:15px;color:var(--muted)}
+.prose p{margin:0 0 10px}.prose ul,.prose ol{margin:10px 0 0;padding-left:18px}
+.pill-row{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.pill{position:relative;padding-left:16px;font-size:15px;font-weight:700;color:var(--navy)}
+.pill:before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;background:var(--blue-2)}
+.course-list{list-style:none;padding-left:0;margin:12px 0 0;border-top:1px solid var(--border)}
+.course-list li{padding:8px 0;border-bottom:1px solid var(--border);margin:0}
+.keydates{margin-top:12px;border-top:1px solid var(--border)}
+.keydate-row{display:grid;grid-template-columns:180px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)}
+.keydate-row strong{color:var(--navy)}
+details{border:1px solid var(--border);padding:12px 14px;background:#fff}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.footer{margin-top:36px;padding-top:18px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted)}
+.footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:18px 16px;border:1px solid var(--border);background:var(--soft);margin:0 0 14px}
+.footer-grid p{margin:0;color:var(--navy);font-size:16px}
+.error-wrap{max-width:var(--max);margin:24px auto;padding:0 18px}
+.error-box{border:1px solid #fecaca;background:#fff5f5;color:#7f1d1d;padding:16px}
+.error-box h2{margin:0 0 8px;font-size:22px;color:#7f1d1d}
+@page{size:A4;margin:12mm 10mm 12mm 10mm}
+@media print{
+  body{font-size:11pt;line-height:1.35;color:#000;background:#fff}
+  .brand-strip,.motif-strip,.topbar,.hero,.nav-actions,nav,.footer-grid{display:none!important}
+  #errorMount{display:none!important}
+  main{max-width:100%;margin:0;padding:0}
+  .summary{border-bottom:none;margin:0 0 8px}
+  .summary-inner{grid-template-columns:repeat(3,1fr);gap:10px;padding:6px 0 14px}
+  .summary-label{font-size:9pt;color:#000}
+  .summary-value{font-size:11pt;color:#000}
+  .section{margin-top:18px;padding-top:10px;border-top:none;break-inside:avoid;page-break-inside:avoid}
+  .section h2{font-size:16pt;margin:0 0 8px;color:#000}
+  .section h2:after{display:none}
+  .kicker{margin:6px 0 12px;font-size:11pt;color:#000}
+  .grid{display:grid !important;grid-template-columns:1fr 1fr;gap:14px 20px;align-items:start}
+  .span-12,.span-8,.span-6,.span-4{grid-column:auto !important}
+  #courses .grid,#contacts .grid,#apply .grid{display:block !important}
+  .card{border:none;box-shadow:none;padding:0;margin:0 0 12px;background:transparent;break-inside:avoid;page-break-inside:avoid}
+  .card h3{font-size:12pt;margin:0 0 5px;color:#000}
+  .card p,.card li,.footer{color:#000;font-size:11pt;line-height:1.35}
+  .prose p{margin:0 0 6px}
+  .prose ul,.prose ol{margin:6px 0 0;padding-left:18px}
+  .pill-row{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin:4px 0 0}
+  .pill{font-size:11pt;color:#000;padding-left:12px}
+  .pill:before{width:5px;height:5px;top:.52em;background:#000}
+  .course-list{margin-top:6px;border-top:none}
+  .course-list li{padding:4px 0;border-bottom:none}
+  .keydates{margin-top:6px;border-top:none}
+  .keydate-row{grid-template-columns:120px 1fr;gap:10px;padding:4px 0;border-bottom:none}
+  .keydate-row strong,.keydate-row span{color:#000;font-size:11pt;line-height:1.25}
+  details{border:none;padding:0;background:none}
+  summary{font-weight:700;color:#000}
+  a,a:visited{color:#000;text-decoration:none}
+}
+@media (max-width:980px){.topbar-inner{grid-template-columns:1fr}.nav-actions,nav{justify-content:flex-start}}
+@media (max-width:900px){.summary-inner{grid-template-columns:repeat(2,1fr)}.span-8,.span-6,.span-4{grid-column:span 12}.hero-media{height:420px}.hero-content{grid-template-columns:1fr}.hero-left{padding:16px}}
+@media (max-width:740px){nav{flex-wrap:nowrap;overflow-x:auto}.keydate-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="brand-strip"></div>
+<div class="motif-strip"></div>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="logo-slot"><img src="assets/logo.webp" alt="EIT | Te Aho a Māui"></div>
+    <div class="nav-actions">
+      <a class="btn" id="pdfButton" href="#" target="_blank" rel="noopener">Download programme sheet (PDF)</a>
+</div>
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#structure">Study structure</a>
+      <a href="#placements" id="navPlacements">Placements</a>
+      <a href="#entry">Entry</a>
+      <a href="#selection" id="navSelection">Selection</a>
+      <a href="#requirements" id="navRequirements">Requirements</a>
+      <a href="#apply" id="navApply">Application</a>
+      <a href="#courses">Courses</a>
+      <a href="#fees">Fees</a>
+      <a href="#contacts">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<div id="errorMount" class="error-wrap hidden"></div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-media">
+      <div class="hero-image" id="heroImage"></div>
+      <div class="hero-content">
+        <div class="hero-left">
+          <div class="badge" id="yearLabel"></div>
+          <h1 id="mainHeading"></h1>
+          <p class="snapshot" id="snapshot"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="summary">
+  <div class="summary-inner" id="summaryGrid"></div>
+</div>
+
+<main id="pageContent">
+  <section class="section" id="overview">
+    <h2>Programme overview</h2>
+    <p class="kicker" id="overviewIntro"></p>
+    <div class="grid">
+      <div class="card span-8 prose" id="whatCard"><h3>What this programme is</h3><div id="whatIsThis"></div></div>
+      <div class="card span-4" id="factsCard"><h3>Key facts</h3><div class="pill-row" id="keyFacts"></div><p id="keyFactsNote"></p></div>
+      <div class="card span-12 prose hidden" id="outcomeCard"><h3>Outcome</h3><div id="outcome"></div></div>
+      <div class="card span-12 prose hidden" id="careerCard"><h3>Career and study opportunities</h3><div id="career"></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="structure">
+    <h2>Study structure and timetable</h2>
+    <p class="kicker" id="structureIntro"></p>
+    <div class="grid">
+      <div class="card span-6 prose hidden" id="weeklyCard"><h3>Weekly structure</h3><div id="weeklyStructure"></div></div>
+      <div class="card span-6 prose hidden" id="contactCard"><h3>Contact time</h3><div id="contactTime"></div></div>
+      <div class="card span-6 hidden" id="datesCard"><h3>Key dates</h3><div class="keydates" id="keyDates"></div></div>
+      <div class="card span-6 prose hidden" id="rhythmCard"><h3>Programme rhythm</h3><div id="programmeRhythm"></div></div>
+    </div>
+  </section>
+
+  <section class="section hidden" id="placements">
+    <h2>Placements or practical learning</h2>
+    <p class="kicker" id="placementsIntro"></p>
+    <div class="grid">
+      <div class="card span-6 prose hidden" id="fieldCard"><h3>Field-based experience</h3><div id="fieldBased"></div></div>
+      <div class="card span-6 prose hidden" id="professionalCard"><h3>Professional experience</h3><div id="professionalExperience"></div></div>
+      <div class="card span-12 prose hidden" id="locationsCard"><h3>Placement locations</h3><div id="placementLocations"></div></div>
+      <div class="card span-12 prose hidden" id="calloutCard"><h3>Important information</h3><div id="placementsCallout"></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="entry">
+    <h2>Entry requirements</h2>
+    <p class="kicker" id="entryIntro"></p>
+    <div class="grid">
+      <div class="card span-6 prose hidden" id="academicCard"><h3>Academic entry requirements</h3><div id="academicEntry"></div></div>
+      <div class="card span-6 prose hidden" id="additionalCard"><h3>Additional requirements</h3><div id="additionalRequirements"></div></div>
+      <div class="card span-12 prose hidden" id="englishCard"><h3>English language requirements</h3><div id="englishLanguage"></div></div>
+    </div>
+  </section>
+
+  <section class="section hidden" id="selection">
+    <h2>Internal selection process</h2>
+    <p class="kicker" id="selectionIntro"></p>
+    <div class="grid">
+      <div class="card span-6 prose hidden" id="interviewsCard"><h3>Interviews</h3><div id="interviews"></div></div>
+      <div class="card span-6 prose hidden" id="panelCard"><h3>What the panel considers</h3><div id="panelConsiders"></div></div>
+      <div class="card span-12 prose hidden" id="assessmentsCard"><h3>Assessments</h3><div id="selectionAssessments"></div></div>
+    </div>
+  </section>
+
+  <section class="section hidden" id="requirements">
+    <h2 id="requirementsTitle">Programme-specific requirements</h2>
+    <p class="kicker" id="requirementsIntro"></p>
+    <div class="grid"><div class="card span-12 prose hidden" id="requirementsCard"><div id="programmeRequirements"></div></div></div>
+  </section>
+
+  <section class="section hidden" id="apply">
+    <h2>Application pack and what you need to submit</h2>
+    <p class="kicker" id="applyIntro"></p>
+    <div class="grid">
+      <div class="card span-6 prose hidden" id="formsCard"><h3>Forms to return</h3><div id="forms"></div></div>
+      <div class="card span-6 prose hidden" id="supportingCard"><h3>Supporting documents</h3><div id="supportingDocuments"></div></div>
+      <div class="card span-12 prose hidden" id="refereesCard"><h3>Referee reports</h3><div id="refereeReports"></div></div>
+      <div class="card span-12 hidden" id="declarationCard"><h3>Declaration and police vetting</h3><div id="declarationDetails"></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="courses">
+    <h2>Course content</h2>
+    <p class="kicker" id="coursesIntro"></p>
+    <div class="grid">
+      <div class="card span-4 hidden" id="yearOneCard"><h3 id="yearOneTitle"></h3><ul class="course-list" id="yearOneCourses"></ul></div>
+      <div class="card span-4 hidden" id="yearTwoCard"><h3 id="yearTwoTitle"></h3><ul class="course-list" id="yearTwoCourses"></ul></div>
+      <div class="card span-4 hidden" id="yearThreeCard"><h3 id="yearThreeTitle"></h3><ul class="course-list" id="yearThreeCourses"></ul></div>
+      <div class="card span-12 prose hidden" id="courseAssessmentsCard"><h3>Assessment methods</h3><div id="courseAssessments"></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="fees">
+    <h2>Fees, additional costs, and support</h2>
+    <p class="kicker" id="feesIntro"></p>
+    <div class="grid">
+      <div class="card span-6 prose hidden" id="feesCard"><h3>Fees and additional costs</h3><div id="feesAdditional"></div></div>
+      <div class="card span-6 prose hidden" id="fundingCard"><h3>Scholarships, funding, and support</h3><div id="feesSupport"></div></div>
+      <div class="card span-12 prose hidden" id="levyCard"><h3>Student services levy</h3><div id="levy"></div></div>
+      <div class="card span-12 prose hidden" id="otherSupportCard"><h3>Other support</h3><div id="otherSupport"></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="contacts">
+    <h2>How to enrol and who to contact</h2>
+    <p class="kicker" id="enrolmentIntro"></p>
+    <div class="grid">
+      <div class="card span-8 hidden" id="stepsCard"><h3>How to enrol</h3><div id="steps"></div></div>
+      <div class="card span-4 prose hidden" id="finalContactCard"><h3>Contact</h3><div id="contactBlock"></div></div>
+      <div class="footer span-12">
+        <div class="footer-grid">
+          <div><p><a id="footerWebsiteLink" href="https://www.eit.ac.nz/" target="_blank" rel="noopener">eit.ac.nz</a></p></div>
+          <div><p id="footerPhone"></p></div>
+          <div><p><a id="footerEmailLink" href="mailto:">Email</a></p></div>
+        </div>
+        <p style="margin:0 0 8px;" id="footerDisclaimer"></p>
+        <p style="margin:0;">© Eastern Institute of Technology (EIT).</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const programme = params.get("programme") || "bachelor-of-teaching-ece";
+
+function blank(v){
+  return v === null || v === undefined || (Array.isArray(v) ? v.length === 0 : String(v).trim() === "");
+}
+function htmlify(v){
+  if(blank(v)) return "";
+  if(Array.isArray(v)) return "<ul>" + v.map(x => "<li>" + x + "</li>").join("") + "</ul>";
+  return String(v).split(/\\n\\n+/).map(p => "<p>" + p.replace(/\\n/g, "<br>") + "</p>").join("");
+}
+function show(id, yes){ const el = document.getElementById(id); if(el) el.classList.toggle("hidden", !yes); }
+function fill(id, value){ const el = document.getElementById(id); if(el) el.innerHTML = htmlify(value); }
+function fillList(id, arr){ const el = document.getElementById(id); if(el) el.innerHTML = (arr || []).map(x => "<li>" + x + "</li>").join(""); }
+function escapeHtml(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function renderError(message){
+  const mount = document.getElementById('errorMount');
+  mount.classList.remove('hidden');
+  mount.innerHTML = `
+    <div class="error-box">
+      <h2>Programme data could not be loaded</h2>
+      <p>${escapeHtml(message)}</p>
+      <p>Make sure <strong>data/${programme}.json</strong> exists.</p>
+    </div>`;
+  document.getElementById('pageContent').classList.add('hidden');
+  document.querySelector('.hero').classList.add('hidden');
+  document.querySelector('.summary').classList.add('hidden');
+}
+
+async function loadProgrammeData(){
+  const path = `data/${programme}.json`;
+  const response = await fetch(path, {cache:"no-store"});
+  if(!response.ok) throw new Error(`Could not load ${path}`);
+  return await response.json();
+}
+
+function renderPage(data){
+  document.title = data.siteTitle || document.title;
+  document.getElementById('pdfButton').href = `programme-sheet.html?programme=${encodeURIComponent(programme)}`;
+  document.getElementById('yearLabel').textContent = data.yearLabel || '';
+  document.getElementById('mainHeading').innerHTML = (data.programmeTitle || '') + '<span class="degree-sub">' + (data.programmeSubtitle || '') + '</span>';
+  document.getElementById('snapshot').textContent = data.snapshot || '';
+  const heroSrc = data.heroImage || `images/${programme}.jpg`;
+  document.getElementById('heroImage').style.backgroundImage =
+    `linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.55) 40%,rgba(0,0,0,0) 70%),url('${heroSrc}')`;
+
+  const summaryItems = [["Level",data.summary?.level],["Credits",data.summary?.credits],["Duration",data.summary?.duration],["Intake",data.summary?.intake],["Location",data.summary?.location],["Delivery",data.summary?.delivery]].filter(x => !blank(x[1]));
+  document.getElementById('summaryGrid').innerHTML = summaryItems.map(x => '<div><div class="summary-label">'+x[0]+'</div><div class="summary-value">'+x[1]+'</div></div>').join('');
+
+  document.getElementById('overviewIntro').textContent = data.overview?.intro || '';
+  fill('whatIsThis', data.overview?.whatIsThis);
+  document.getElementById('keyFacts').innerHTML = (data.overview?.keyFacts || []).map(x => '<span class="pill">'+x+'</span>').join('');
+  document.getElementById('keyFactsNote').textContent = data.overview?.keyFactsNote || '';
+  fill('outcome', data.overview?.outcome); show('outcomeCard', !blank(data.overview?.outcome));
+  fill('career', data.overview?.career); show('careerCard', !blank(data.overview?.career));
+
+  document.getElementById('structureIntro').textContent = data.studyStructure?.intro || '';
+  fill('weeklyStructure', data.studyStructure?.weeklyStructure); show('weeklyCard', !blank(data.studyStructure?.weeklyStructure));
+  fill('contactTime', data.studyStructure?.contactTime); show('contactCard', !blank(data.studyStructure?.contactTime));
+  if(!blank(data.studyStructure?.keyDates)){
+    document.getElementById('keyDates').innerHTML = data.studyStructure.keyDates.map(x => '<div class="keydate-row"><strong>'+x.date+'</strong><span>'+x.label+'</span></div>').join('');
+    show('datesCard', true);
+  }
+  fill('programmeRhythm', data.studyStructure?.programmeRhythm); show('rhythmCard', !blank(data.studyStructure?.programmeRhythm));
+
+  const placementsOn = data.placements?.enabled !== false && (!blank(data.placements?.fieldBased) || !blank(data.placements?.professionalExperience) || !blank(data.placements?.placementLocations) || !blank(data.placements?.callout));
+  show('placements', placementsOn); show('navPlacements', placementsOn);
+  if(placementsOn){
+    document.getElementById('placementsIntro').textContent = data.placements?.intro || '';
+    fill('fieldBased', data.placements?.fieldBased); show('fieldCard', !blank(data.placements?.fieldBased));
+    fill('professionalExperience', data.placements?.professionalExperience); show('professionalCard', !blank(data.placements?.professionalExperience));
+    fill('placementLocations', data.placements?.placementLocations); show('locationsCard', !blank(data.placements?.placementLocations));
+    fill('placementsCallout', data.placements?.callout); show('calloutCard', !blank(data.placements?.callout));
+  }
+
+  document.getElementById('entryIntro').textContent = data.entryRequirements?.intro || '';
+  fill('academicEntry', data.entryRequirements?.academicEntry); show('academicCard', !blank(data.entryRequirements?.academicEntry));
+  fill('additionalRequirements', data.entryRequirements?.additionalRequirements); show('additionalCard', !blank(data.entryRequirements?.additionalRequirements));
+  fill('englishLanguage', data.entryRequirements?.englishLanguage); show('englishCard', !blank(data.entryRequirements?.englishLanguage));
+
+  const selectionOn = data.selectionProcess?.enabled !== false && (!blank(data.selectionProcess?.interviews) || !blank(data.selectionProcess?.panelConsiders) || !blank(data.selectionProcess?.assessments));
+  show('selection', selectionOn); show('navSelection', selectionOn);
+  if(selectionOn){
+    document.getElementById('selectionIntro').textContent = data.selectionProcess?.intro || '';
+    fill('interviews', data.selectionProcess?.interviews); show('interviewsCard', !blank(data.selectionProcess?.interviews));
+    fill('panelConsiders', data.selectionProcess?.panelConsiders); show('panelCard', !blank(data.selectionProcess?.panelConsiders));
+    fill('selectionAssessments', data.selectionProcess?.assessments); show('assessmentsCard', !blank(data.selectionProcess?.assessments));
+  }
+
+  const requirementsOn = data.programmeRequirements?.enabled !== false && !blank(data.programmeRequirements?.requirements);
+  show('requirements', requirementsOn); show('navRequirements', requirementsOn);
+  if(requirementsOn){
+    document.getElementById('requirementsTitle').textContent = data.programmeRequirements?.title || 'Programme-specific requirements';
+    document.getElementById('requirementsIntro').textContent = data.programmeRequirements?.intro || '';
+    fill('programmeRequirements', data.programmeRequirements?.requirements); show('requirementsCard', true);
+  }
+
+  const applyOn = data.applicationPack?.enabled !== false && (!blank(data.applicationPack?.forms) || !blank(data.applicationPack?.supportingDocuments) || !blank(data.applicationPack?.refereeReports) || !blank(data.applicationPack?.declarationPoliceVetting));
+  show('apply', applyOn); show('navApply', applyOn);
+  if(applyOn){
+    document.getElementById('applyIntro').textContent = data.applicationPack?.intro || '';
+    fill('forms', data.applicationPack?.forms); show('formsCard', !blank(data.applicationPack?.forms));
+    fill('supportingDocuments', data.applicationPack?.supportingDocuments); show('supportingCard', !blank(data.applicationPack?.supportingDocuments));
+    fill('refereeReports', data.applicationPack?.refereeReports); show('refereesCard', !blank(data.applicationPack?.refereeReports));
+    if(!blank(data.applicationPack?.declarationPoliceVetting)){
+      document.getElementById('declarationDetails').innerHTML = data.applicationPack.declarationPoliceVetting.map(x => '<details><summary>'+x.title+'</summary><div class="prose">'+htmlify(x.body)+'</div></details>').join('');
+      show('declarationCard', true);
+    }
+  }
+
+  document.getElementById('coursesIntro').textContent = data.courseContent?.intro || '';
+  document.getElementById('yearOneTitle').textContent = data.courseContent?.yearOneTitle || 'Year One'; fillList('yearOneCourses', data.courseContent?.yearOneCourses || []); show('yearOneCard', !blank(data.courseContent?.yearOneCourses));
+  document.getElementById('yearTwoTitle').textContent = data.courseContent?.yearTwoTitle || 'Year Two'; fillList('yearTwoCourses', data.courseContent?.yearTwoCourses || []); show('yearTwoCard', !blank(data.courseContent?.yearTwoCourses));
+  document.getElementById('yearThreeTitle').textContent = data.courseContent?.yearThreeTitle || 'Year Three'; fillList('yearThreeCourses', data.courseContent?.yearThreeCourses || []); show('yearThreeCard', !blank(data.courseContent?.yearThreeCourses));
+  fill('courseAssessments', data.courseContent?.assessments); show('courseAssessmentsCard', !blank(data.courseContent?.assessments));
+
+  document.getElementById('feesIntro').textContent = data.fees?.intro || '';
+  fill('feesAdditional', data.fees?.feesAdditionalCosts); show('feesCard', !blank(data.fees?.feesAdditionalCosts));
+  fill('feesSupport', data.fees?.supportFunding); show('fundingCard', !blank(data.fees?.supportFunding));
+  fill('levy', data.fees?.studentServicesLevy); show('levyCard', !blank(data.fees?.studentServicesLevy));
+  fill('otherSupport', data.fees?.otherSupport); show('otherSupportCard', !blank(data.fees?.otherSupport));
+
+  document.getElementById('enrolmentIntro').textContent = data.enrolment?.intro || '';
+  if(!blank(data.enrolment?.steps)){
+    document.getElementById('steps').innerHTML = data.enrolment.steps.map(x => '<details open><summary>'+x.title+'</summary><div class="prose">'+htmlify(x.body)+'</div></details>').join('');
+    show('stepsCard', true);
+  }
+  const contactParts = [];
+  if(!blank(data.contact?.email)) contactParts.push('<p><strong>Email:</strong> '+data.contact.email+'</p>');
+  if(!blank(data.contact?.phone)) contactParts.push('<p><strong>Phone:</strong> '+data.contact.phone+'</p>');
+  if(!blank(data.contact?.location)) contactParts.push('<p><strong>Location:</strong> '+data.contact.location+'</p>');
+  document.getElementById('contactBlock').innerHTML = contactParts.join(''); show('finalContactCard', contactParts.length > 0);
+
+  const website = data.footer?.website || 'eit.ac.nz';
+  const email = data.footer?.email || data.contact?.email || '';
+  document.getElementById('footerWebsiteLink').href = website.startsWith('http') ? website : 'https://' + website;
+  document.getElementById('footerWebsiteLink').textContent = website.replace(/^https?:\/\//,'');
+  document.getElementById('footerPhone').textContent = data.footer?.phone || data.contact?.phone || '';
+  document.getElementById('footerEmailLink').textContent = email || 'Email';
+  document.getElementById('footerEmailLink').href = email ? 'mailto:' + email : '#';
+  document.getElementById('footerDisclaimer').textContent = (data.footer?.disclaimer || '') + (blank(data.footer?.lastUpdated) ? '' : ' Last updated: ' + data.footer.lastUpdated + '.');
+
+  const navLinks = Array.from(document.querySelectorAll('nav a')).filter(a => !a.classList.contains('hidden'));
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function setActive(){
+    const y = window.scrollY + 130;
+    let current = sections[0];
+    for(const s of sections){ if(s.offsetTop <= y) current = s; }
+    navLinks.forEach(a => a.classList.remove('active'));
+    const active = navLinks.find(a => a.getAttribute('href') === '#' + current.id);
+    if(active) active.classList.add('active');
+  }
+  window.addEventListener('scroll', setActive, {passive:true});
+  if(sections.length) setActive();
+}
+loadProgrammeData().then(renderPage).catch(err => { console.error(err); renderError(err.message); });
+</script>
+</body>
+</html>
